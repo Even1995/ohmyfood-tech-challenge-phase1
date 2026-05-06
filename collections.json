@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "OhMyFood - UsuarioController",
+    "_postman_id": "12345678-abcd-efgh-ijkl-987654321000",
+    "description": "Collection para testar endpoints de UsuarioController (Spring Boot + MySQL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar Usuário",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"João Silva\",\n  \"email\": \"joao@email.com\",\n  \"login\": \"joaosilva\",\n  \"senha\": \"123456\",\n  \"nivelUsuario\": \"ADMIN\",\n  \"rua\": \"Rua A\",\n  \"numero\": \"100\",\n  \"cidade\": \"São Paulo\",\n  \"cep\": \"01000-000\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/usuarios",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["usuarios"]
+        }
+      }
+    },
+    {
+      "name": "Atualizar Usuário",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"João Atualizado\",\n  \"email\": \"joao.novo@email.com\",\n  \"rua\": \"Rua B\",\n  \"numero\": \"200\",\n  \"cidade\": \"Campinas\",\n  \"cep\": \"13000-000\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/usuarios/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["usuarios", "1"]
+        }
+      }
+    },
+    {
+      "name": "Alterar Senha",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"senhaAtual\": \"123456\",\n  \"novaSenha\": \"654321\",\n  \"confirmacaoSenha\": \"654321\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/usuarios/1/senha",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["usuarios", "1", "senha"]
+        }
+      }
+    },
+    {
+      "name": "Buscar Usuário por ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/usuarios/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["usuarios", "1"]
+        }
+      }
+    },
+    {
+      "name": "Buscar Usuário por Nome",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/usuarios/nome/João",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["usuarios", "nome", "João"]
+        }
+      }
+    },
+    {
+      "name": "Deletar Usuário",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:8080/usuarios/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["usuarios", "1"]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"joaosilva\",\n  \"senha\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/usuarios/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["usuarios", "login"]
+        }
+      }
+    }
+  ]
+}
